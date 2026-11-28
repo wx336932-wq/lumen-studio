@@ -506,3 +506,17 @@ kbd { font-family: var(--font); font-size: 10.5px; padding: 2px 6px; border-radi
   .icon-btn { width: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- Phase 2: smart guides, distance labels, transparent artboard ---- */
+.guide { position: absolute; pointer-events: none; background: #ff4d8d; }
+.guide.gv { width: 1px; margin-left: -.5px; }
+.guide.gh { height: 1px; margin-top: -.5px; }
+.dist { position: absolute; pointer-events: none; }
+.dist.dh { height: 0; border-top: 1px solid #ff4d8d; }
+.dist.dv { width: 0; border-left: 1px solid #ff4d8d; }
+.dist.dh::before, .dist.dh::after { content: ''; position: absolute; top: -4px; width: 1px; height: 7px; background: #ff4d8d; }
+.dist.dh::before { left: 0; } .dist.dh::after { right: 0; }
+.dist.dv::before, .dist.dv::after { content: ''; position: absolute; left: -4px; height: 1px; width: 7px; background: #ff4d8d; }
+.dist.dv::before { top: 0; } .dist.dv::after { bottom: 0; }
+.dist span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #ff4d8d; color: #fff; font: 600 10px/1 var(--font-ui, system-ui), sans-serif; padding: 3px 5px; border-radius: 4px; white-space: nowrap; }
+.artboard.transparent { background-image: linear-gradient(45deg, rgba(128,128,128,.22) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.22) 75%), linear-gradient(45deg, rgba(128,128,128,.22) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.22) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }

@@ -54,3 +54,12 @@ The export is a fixed-size artboard (`<main class="artboard">`) with absolutely 
 - Fonts and syntax highlighting come from CDNs. Offline, the editor falls back to system fonts and a plain code editor, and everything else keeps working.
 - Uploaded images live in this browser's storage. Export a project JSON to move work between browsers or devices.
 - Scripts inside Custom HTML don't run in the editor. They run in Preview and in exported files.
+
+## Canvas engine (Phase 2)
+
+- Smart guides: edges and centres snap to the artboard and to other layers, with pink alignment lines and live distance labels. Hold **Alt** while dragging to move freely. Toggle in Settings → Smart guides or the Artboard panel.
+- Group rotation: two or more layers (or a group) rotate together around their shared centre; **Shift** snaps to 15°.
+- Zoom 10%–400%, anchored at the cursor. A mouse wheel zooms, a trackpad scrolls (pinch or Ctrl/Cmd + scroll zooms). Change it in Settings → Scroll wheel.
+- Pan with Space + drag, the Hand tool (H), the middle mouse button, or trackpad scroll.
+- Ctrl/Cmd + 0 resets to 100%, Shift + 1 fits the artboard, Shift + 2 fits the selection, with smooth transitions.
+- Artboard fill can be set to none (transparent, shown as a checkerboard and exported as `transparent`).
