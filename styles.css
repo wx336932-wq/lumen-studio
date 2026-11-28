@@ -520,3 +520,34 @@ kbd { font-family: var(--font); font-size: 10.5px; padding: 2px 6px; border-radi
 .dist.dv::before { top: 0; } .dist.dv::after { bottom: 0; }
 .dist span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #ff4d8d; color: #fff; font: 600 10px/1 var(--font-ui, system-ui), sans-serif; padding: 3px 5px; border-radius: 4px; white-space: nowrap; }
 .artboard.transparent { background-image: linear-gradient(45deg, rgba(128,128,128,.22) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.22) 75%), linear-gradient(45deg, rgba(128,128,128,.22) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.22) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }
+
+/* ---- Phase 3: presets, colour popover, image alignment, swatch button ---- */
+.preset-h { margin: 16px 2px 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3, #8a8a96); }
+.preset-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.preset-item { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line, rgba(127,127,140,.2)); background: var(--surface-2, transparent); color: inherit; cursor: pointer; text-align: left; font: 500 12px/1.2 var(--font-ui, Inter, sans-serif); }
+.preset-item:hover { border-color: var(--accent); }
+.preset-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.preset-list:first-of-type .preset-item { grid-column: span 2; }
+#presetList .preset-item { grid-column: span 2; }
+.preset-item .pv { display: inline-grid; place-items: center; flex: none; font-style: normal; }
+.preset-item .pv.pb { width: 30px; height: 18px; border-radius: 5px; font: 600 9px/1 Inter, sans-serif; }
+.color .pal-btn { flex: none; width: 20px; height: 22px; display: grid; place-items: center; border: 0; background: transparent; color: var(--text-2, #9a9aa5); border-radius: 6px; cursor: pointer; padding: 0; }
+.color .pal-btn:hover { color: var(--text, inherit); background: var(--hover, rgba(127,127,140,.15)); }
+.color .pal-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.color-pop { position: fixed; z-index: 120; width: 220px; padding: 10px; }
+.color-pop .cp-h { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3, #8a8a96); margin: 4px 2px 6px; }
+.color-pop .cp-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-bottom: 8px; }
+.color-pop .sw { aspect-ratio: 1; border-radius: 6px; border: 1px solid rgba(127,127,140,.35); cursor: pointer; padding: 0; }
+.color-pop .sw.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.color-pop .sw:focus-visible { outline: 2px solid var(--accent); }
+.color-pop .cp-rgb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.color-pop .cp-rgb label { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-2, #9a9aa5); }
+.color-pop .cp-rgb input { width: 100%; min-width: 0; height: 26px; border-radius: 6px; border: 1px solid var(--line, rgba(127,127,140,.25)); background: var(--input-bg, transparent); color: inherit; padding: 0 4px; font: 500 12px var(--font-ui, Inter, sans-serif); }
+.color-pop .cp-eye svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.align9 { display: grid; grid-template-columns: repeat(3, 22px); gap: 4px; }
+.align9 button { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--line, rgba(127,127,140,.3)); background: transparent; cursor: pointer; position: relative; padding: 0; }
+.align9 button::after { content: ''; position: absolute; inset: 7px; border-radius: 2px; background: var(--text-3, #8a8a96); }
+.align9 button.on { border-color: var(--accent); }
+.align9 button.on::after { background: var(--accent); }
+
+.el-content > svg { pointer-events: none; }

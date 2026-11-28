@@ -98,6 +98,11 @@
     <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol>
     <symbol id="i-diamond" viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9z"/></symbol>
     <symbol id="i-hexagon" viewBox="0 0 24 24"><path d="M7 4h10l5 8-5 8H7l-5-8z"/></symbol>
+    <symbol id="i-octagon" viewBox="0 0 24 24"><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z"/></symbol>
+    <symbol id="i-parallelogram" viewBox="0 0 24 24"><path d="M7 5h15l-5 14H2z"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-pipette" viewBox="0 0 24 24"><path d="m19 9-4-4 2.3-2.3a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2z"/><path d="m15 5-9.6 9.6L4 20l5.4-1.4L19 9"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
     <symbol id="i-pentagon" viewBox="0 0 24 24"><path d="m12 3 9.5 7-3.6 11H6.1L2.5 10z"/></symbol>
     <symbol id="i-arrow-shape" viewBox="0 0 24 24"><path d="M3 9h10V4l8 8-8 8v-5H3z"/></symbol>
@@ -184,6 +189,9 @@
       <button role="menuitem" data-shape="hexagon" data-tip="Hexagon"><svg><use href="#i-hexagon"/></svg></button>
       <button role="menuitem" data-shape="star" data-tip="Star"><svg><use href="#i-star"/></svg></button>
       <button role="menuitem" data-shape="arrow" data-tip="Arrow"><svg><use href="#i-arrow-shape"/></svg></button>
+      <button role="menuitem" data-shape="octagon" data-tip="Octagon"><svg><use href="#i-octagon"/></svg></button>
+      <button role="menuitem" data-shape="parallelogram" data-tip="Parallelogram"><svg><use href="#i-parallelogram"/></svg></button>
+      <button role="menuitem" data-shape="cross" data-tip="Cross"><svg><use href="#i-cross"/></svg></button>
     </div>
 
     <!-- ============ LEFT PANEL ============ -->
@@ -237,6 +245,30 @@
           <button class="insert-item" draggable="true" data-insert="line"><svg><use href="#i-line"/></svg><span>Line</span></button>
           <button class="insert-item" draggable="true" data-insert="shape"><svg><use href="#i-star"/></svg><span>Shape</span></button>
           <button class="insert-item" draggable="true" data-insert="html"><svg><use href="#i-html"/></svg><span>Custom HTML</span></button>
+        </div>
+        <h4 class="preset-h">Text presets</h4>
+        <div class="preset-list" id="presetList">
+          <button class="preset-item" draggable="true" data-ipreset="title"><span style="font:700 18px/1 Inter,sans-serif;letter-spacing:-.5px">Title</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="heading"><span style="font:700 15px/1 Inter,sans-serif">Heading</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="subtitle"><span style="font:500 13px/1 Inter,sans-serif">Subtitle</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="body"><span style="font:400 12px/1 Inter,sans-serif">Body text</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="caption"><span style="font:500 10px/1 Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase">Caption</span></button>
+        </div>
+        <h4 class="preset-h">Shape presets</h4>
+        <div class="preset-list">
+          <button class="preset-item" draggable="true" data-ipreset="square"><i class="pv" style="width:18px;height:18px;background:#d9d4ff"></i><span>Square</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="card"><i class="pv" style="width:24px;height:18px;background:#fff;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.25)"></i><span>Rounded card</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="circle"><i class="pv" style="width:18px;height:18px;background:#ffd3c4;border-radius:50%"></i><span>Circle</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="ellipse"><i class="pv" style="width:26px;height:16px;background:#9fe6c6;border-radius:50%"></i><span>Ellipse</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="divider"><i class="pv" style="width:26px;height:2px;background:currentColor"></i><span>Divider</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="outline"><i class="pv" style="width:24px;height:16px;border:2px solid currentColor;border-radius:3px"></i><span>Outline box</span></button>
+        </div>
+        <h4 class="preset-h">Button presets</h4>
+        <div class="preset-list">
+          <button class="preset-item" draggable="true" data-ipreset="btnPrimary"><i class="pv pb" style="background:#6d5efc;color:#fff">Aa</i><span>Primary</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="btnSecondary"><i class="pv pb" style="background:#ececf1;color:#111114">Aa</i><span>Secondary</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="btnOutline"><i class="pv pb" style="border:1.5px solid currentColor">Aa</i><span>Outline</span></button>
+          <button class="preset-item" draggable="true" data-ipreset="btnMinimal"><i class="pv pb" style="text-decoration:underline">Aa</i><span>Minimal</span></button>
         </div>
       </section>
     </aside>
@@ -333,7 +365,7 @@
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<input type="file" id="fileImage" accept="image/png,image/jpeg,image/svg+xml,image/webp,.png,.jpg,.jpeg,.svg,.webp" multiple hidden>
+<input type="file" id="fileImage" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif,.png,.jpg,.jpeg,.svg,.webp,.gif" multiple hidden>
 <input type="file" id="fileJson" accept="application/json,.json" hidden>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>

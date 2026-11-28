@@ -63,3 +63,12 @@ The export is a fixed-size artboard (`<main class="artboard">`) with absolutely 
 - Pan with Space + drag, the Hand tool (H), the middle mouse button, or trackpad scroll.
 - Ctrl/Cmd + 0 resets to 100%, Shift + 1 fits the artboard, Shift + 2 fits the selection, with smooth transitions.
 - Artboard fill can be set to none (transparent, shown as a checkerboard and exported as `transparent`).
+## Element engine (Phase 3)
+
+- **Text:** heading, paragraph and text layers with on-canvas editing (double-click, Escape to finish, multiline). Font library of 25 families (Google Fonts load on first use), weight 100–900, italic, case (upper / lower / capitalise), alignment, vertical alignment, line height, letter spacing, decoration, wrap on/off, and a semantic HTML tag (h1–h6, p, span…).
+- **Shapes:** rectangle, rounded rectangle, circle / ellipse, line (solid, dashed, dotted) and polygon shapes (triangle, diamond, pentagon, hexagon, octagon, star, arrow, parallelogram, cross) drawn as SVG with real fill, gradient, stroke and stroke style.
+- **Images:** upload (PNG, JPG, SVG, WebP, GIF), asset library, image URL, replace in place, fit (cover / contain / stretch), crop focus, zoom, 9-point alignment, and a placeholder if a source fails to load.
+- **Buttons:** export as a link (URL, new tab), a button or a submit button. Side padding, hover fill and text colour (shown in Preview and export).
+- **Containers & frames:** drag a layer onto one to put it inside; children move with their parent, can be clipped, and export nested.
+- **Inspector:** context-aware sections, "Mixed" for differing values in a multi-selection, shadow on/off with spread, border style, and a colour popover with palette, recent colours, RGB and an eyedropper (Chromium).
+- **Presets:** Insert tab → text, shape and button presets (they only set starting values).
